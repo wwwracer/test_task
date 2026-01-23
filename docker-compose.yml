@@ -1,0 +1,25 @@
+name: effective_test_task
+
+services:
+  backend:
+    build: ./backend
+    container_name: effective_backend
+    networks:
+      - effective
+
+  nginx:
+    image: nginx:alpine
+    container_name: effective_nginx
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - effective
+
+networks:
+  effective:
+    driver: bridge
